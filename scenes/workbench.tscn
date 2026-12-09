@@ -1,0 +1,97 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://scripts/workbench.gd" id="1_wb"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wb"]
+size = Vector3(1.8, 1.0, 1.0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tabletop"]
+albedo_color = Color(0.55, 0.36, 0.19, 1)
+roughness = 0.85
+
+[sub_resource type="BoxMesh" id="BoxMesh_top"]
+material = SubResource("StandardMaterial3D_tabletop")
+size = Vector3(1.8, 0.14, 1.0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_legs"]
+albedo_color = Color(0.36, 0.22, 0.12, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="BoxMesh_leg"]
+material = SubResource("StandardMaterial3D_legs")
+size = Vector3(0.16, 0.88, 0.16)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iron"]
+albedo_color = Color(0.38, 0.42, 0.48, 1)
+metallic = 0.65
+roughness = 0.45
+
+[sub_resource type="BoxMesh" id="BoxMesh_trim"]
+material = SubResource("StandardMaterial3D_iron")
+size = Vector3(1.86, 0.08, 1.06)
+
+[sub_resource type="BoxMesh" id="BoxMesh_anvil"]
+material = SubResource("StandardMaterial3D_iron")
+size = Vector3(0.45, 0.24, 0.28)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gold"]
+albedo_color = Color(0.92, 0.74, 0.26, 1)
+metallic = 0.75
+roughness = 0.35
+
+[sub_resource type="BoxMesh" id="BoxMesh_lantern"]
+material = SubResource("StandardMaterial3D_gold")
+size = Vector3(0.22, 0.28, 0.22)
+
+[sub_resource type="BoxMesh" id="BoxMesh_post"]
+material = SubResource("StandardMaterial3D_legs")
+size = Vector3(0.12, 0.9, 0.12)
+
+[node name="Workbench" type="StaticBody3D"]
+script = ExtResource("1_wb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_wb")
+
+[node name="TableTop" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.92, 0)
+mesh = SubResource("BoxMesh_top")
+
+[node name="LegFL" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.74, 0.44, 0.36)
+mesh = SubResource("BoxMesh_leg")
+
+[node name="LegFR" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.74, 0.44, 0.36)
+mesh = SubResource("BoxMesh_leg")
+
+[node name="LegBL" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.74, 0.44, -0.36)
+mesh = SubResource("BoxMesh_leg")
+
+[node name="LegBR" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.74, 0.44, -0.36)
+mesh = SubResource("BoxMesh_leg")
+
+[node name="Lv2Visual" type="Node3D" parent="."]
+visible = false
+
+[node name="IronTrim" type="MeshInstance3D" parent="Lv2Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.87, 0)
+mesh = SubResource("BoxMesh_trim")
+
+[node name="ToolPost" type="MeshInstance3D" parent="Lv2Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7, 1.38, -0.38)
+mesh = SubResource("BoxMesh_post")
+
+[node name="Lv3Visual" type="Node3D" parent="."]
+visible = false
+
+[node name="Anvil" type="MeshInstance3D" parent="Lv3Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.42, 1.11, 0.05)
+mesh = SubResource("BoxMesh_anvil")
+
+[node name="GoldOrnament" type="MeshInstance3D" parent="Lv3Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7, 1.85, -0.38)
+mesh = SubResource("BoxMesh_lantern")
